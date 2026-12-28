@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import { SERVED_BY_HA } from '../config'
 
 export function SetupScreen({ onSave }) {
-  const [url, setUrl] = useState('http://homeassistant.local:8123')
+  const [url, setUrl] = useState(SERVED_BY_HA ? window.location.origin : 'http://homeassistant.local:8123')
   const [token, setToken] = useState('')
 
   const save = () => {
@@ -17,15 +18,17 @@ export function SetupScreen({ onSave }) {
         <h1>Home Dashboard</h1>
         <p className="setup-subtitle">Connect to your Home Assistant instance</p>
 
-        <div className="setup-field">
-          <label>Home Assistant URL</label>
-          <input
-            type="text"
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            placeholder="http://homeassistant.local:8123"
-          />
-        </div>
+        {!SERVED_BY_HA && (
+          <div className="setup-field">
+            <label>Home Assistant URL</label>
+            <input
+              type="text"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="http://homeassistant.local:8123"
+            />
+          </div>
+        )}
 
         <div className="setup-field">
           <label>Long-Lived Access Token</label>

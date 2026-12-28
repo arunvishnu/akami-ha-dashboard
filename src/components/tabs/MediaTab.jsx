@@ -1,3 +1,4 @@
+import { getHaUrl } from '../../config'
 import { useState } from 'react'
 import { SkipBack, SkipForward, Play, Pause, Volume1, Volume2, Music, Tv, Power, Gamepad2 } from 'lucide-react'
 import { useHA } from '../../hooks/useHA'
@@ -6,7 +7,7 @@ import { Card } from '../ui/card'
 import { cn } from '../../lib/utils'
 import { ShieldRemote } from '../ShieldRemote'
 
-const HA_URL = import.meta.env.VITE_HA_URL
+const HA_URL = getHaUrl()
 
 function artUrl(path) {
   if (!path) return null

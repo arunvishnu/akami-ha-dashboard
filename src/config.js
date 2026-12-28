@@ -1,10 +1,13 @@
-// Home Assistant connection config
-// Set these via environment variables in a .env file:
-//   VITE_HA_URL=http://homeassistant.local:8123
-//   VITE_HA_TOKEN=your_long_lived_access_token
+// When served by Home Assistant (/local/...), connect back to the same address
+// the page was opened from, so both the LAN and public addresses work.
+export const SERVED_BY_HA = window.location.pathname.startsWith('/local/')
 
-export const HA_URL = import.meta.env.VITE_HA_URL || 'http://homeassistant.local:8123'
-export const HA_TOKEN = import.meta.env.VITE_HA_TOKEN || ''
+// Elsewhere (npm run dev), use VITE_HA_URL or the value saved on the setup screen.
+export function getHaUrl() {
+  if (SERVED_BY_HA) return window.location.origin
+  return import.meta.env.VITE_HA_URL || localStorage.getItem('ha_url') || ''
+}
 
-export const WS_URL = HA_URL.replace(/^http/, 'ws') + '/api/websocket'
-export const REST_URL = HA_URL + '/api'
+export function getHaToken() {
+  return import.meta.env.VITE_HA_TOKEN || localStorage.getItem('ha_token') || ''
+}

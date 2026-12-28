@@ -1,11 +1,12 @@
 import { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react'
+import { getHaUrl, getHaToken } from '../config'
 
 const HAContext = createContext(null)
 
 function getCredentials() {
   return {
-    url: import.meta.env.VITE_HA_URL || localStorage.getItem('ha_url') || 'http://homeassistant.local:8123',
-    token: import.meta.env.VITE_HA_TOKEN || localStorage.getItem('ha_token') || '',
+    url: getHaUrl(),
+    token: getHaToken(),
   }
 }
 

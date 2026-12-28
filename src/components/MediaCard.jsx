@@ -1,3 +1,4 @@
+import { getHaUrl } from '../config'
 import { useHA } from '../hooks/useHA'
 import { cn } from '../lib/utils'
 
@@ -17,7 +18,7 @@ export function MediaCard({ entityId, label }) {
     callService('media_player', service, { entity_id: entityId, ...extra })
 
   const artSrc = albumArt
-    ? (albumArt.startsWith('http') ? albumArt : `${import.meta.env.VITE_HA_URL}${albumArt}`)
+    ? (albumArt.startsWith('http') ? albumArt : `${getHaUrl()}${albumArt}`)
     : null
 
   return (

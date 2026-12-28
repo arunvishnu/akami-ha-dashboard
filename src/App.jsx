@@ -2,12 +2,10 @@ import { useState } from 'react'
 import { HAProvider } from './context/HAContext'
 import { SetupScreen } from './components/SetupScreen'
 import { Dashboard } from './components/Dashboard'
+import { getHaUrl, getHaToken } from './config'
 
 function hasCredentials() {
-  return !!(
-    (import.meta.env.VITE_HA_URL && import.meta.env.VITE_HA_TOKEN) ||
-    (localStorage.getItem('ha_url') && localStorage.getItem('ha_token'))
-  )
+  return !!(getHaUrl() && getHaToken())
 }
 
 export default function App() {
