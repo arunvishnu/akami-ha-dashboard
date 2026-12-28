@@ -96,3 +96,21 @@
   transform: none;
   filter: none;
 }
+
+/* room labels floating over the dollhouse floor plan */
+.dollhouse-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: pre;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f3ece2;
+  background: #241f1bd9;
+  border: 1px solid #4a4038;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.dollhouse-label.lit {
+  border-color: #ffb547;
+  box-shadow: 0 0 12px #ffb54766;
+}

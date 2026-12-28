@@ -46,6 +46,7 @@ Dashboard is served at `/local/ha-dashboard/index.html` as a sidebar panel in HA
 - `RoomCard` — compact card showing room status (lights on, temp, occupancy, fan, media)
 - `RoomDetail` — slide-in panel (from right) with full room controls: scenes, lights+brightness, fan, switches, media, sensors
 - `tabs/HomeTab` — weather, climate, occupancy grid, active media, quick controls (All Lights Off, Good Night)
+- `dollhouse/` — 3D 1st and 2nd floor (three.js). Geometry, room-to-entity mapping and furniture are in `firstFloor.js` / `secondFloor.js`; coordinates are traced from the builder plans
 - `tabs/FloorTab` — grid of RoomCards for a floor; manages which room's detail panel is open
 - `EntityCard` — generic toggleable entity (switch, fan, automation)
 - `LightCard` — light with on/off + brightness slider

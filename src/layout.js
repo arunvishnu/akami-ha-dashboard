@@ -38,14 +38,14 @@ export const ROOMS = {
     label: 'Foyer', icon: '🚪', floor: 'first_floor',
     entities: {
       lights:   ['light.foyer'],
-      switches: ['switch.foyer_chandelier_switch','switch.foyer_holiday_lights'],
+      switches: ['switch.foyer_chandelier_switch','switch.foyer_foyer_holiday_lights'],
       scenes:   ['scene.foyer_bright','scene.foyer_dimmed','scene.foyer_nightlight','scene.foyer_energize'],
     },
   },
   library: {
     label: 'Library', icon: '📚', floor: 'first_floor',
     entities: {
-      lights:  ['light.library'],
+      lights:  ['light.library_2'],
       scenes:  ['scene.library_bright','scene.library_dimmed','scene.library_energize','scene.library_nightlight'],
     },
   },
@@ -62,7 +62,7 @@ export const ROOMS = {
     label: 'Sun Room', icon: '☀️', floor: 'first_floor',
     entities: {
       lights:    ['light.sun_room'],
-      switches:  ['switch.sunroom_led_light'],
+      switches:  ['switch.family_room_sunroom_led_light'],
       occupancy: 'binary_sensor.sun_room_motion',
       scenes:    ['scene.sun_room_bright','scene.sun_room_dimmed','scene.sun_room_nightlight'],
     },
@@ -105,8 +105,8 @@ export const ROOMS = {
   ami_bedroom: {
     label: "Ami's Bedroom", icon: '🛏️', floor: 'second_floor',
     entities: {
-      lights:      ['light.amifan_light','light.ami_bedroom_led'],
-      fan:         'fan.amifan_fan',
+      lights:      ['light.ami_bedroom_ami_fan_light','light.ami_bedroom_led'],
+      fan:         'fan.ami_bedroom_ami_fan_fan',
       temperature: 'sensor.ami_bedroom_temperature',
       occupancy:   'binary_sensor.ami_bedroom_occupancy',
       media:       'media_player.ami_bedroom_speaker',
@@ -115,8 +115,8 @@ export const ROOMS = {
   guest_bedroom: {
     label: 'Guest Bedroom', icon: '🛏️', floor: 'second_floor',
     entities: {
-      lights: ['light.guestbedroom_light'],
-      fan:    'fan.guestbedroom_fan',
+      lights: ['light.guest_bedroom_guest_bedroom_fan_light'],
+      fan:    'fan.guest_bedroom_guest_bedroom_fan_fan',
     },
   },
 
@@ -208,12 +208,12 @@ export const HOME_ENTITIES = {
       icon: 'Layers',
       entities: [
         { id: 'light.foyer',     domain: 'light' },
-        { id: 'light.library',   domain: 'light' },
+        { id: 'light.library_2',   domain: 'light' },
         { id: 'light.sun_room',  domain: 'light' },
         { id: 'switch.foyer_chandelier_switch',           domain: 'switch' },
-        { id: 'switch.foyer_holiday_lights',              domain: 'switch' },
+        { id: 'switch.foyer_foyer_holiday_lights',              domain: 'switch' },
         { id: 'switch.laundry_room_light_switch',         domain: 'switch' },
-        { id: 'switch.sunroom_led_light',                 domain: 'switch' },
+        { id: 'switch.family_room_sunroom_led_light',                 domain: 'switch' },
         { id: 'switch.family_room_hallway_lights_switch', domain: 'switch' },
       ],
     },

@@ -1,11 +1,9 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { useHA } from '../hooks/useHA'
 import { TabBar } from './TabBar'
 import { HomeTab } from './tabs/HomeTab'
 import { ActiveTab } from './tabs/ActiveTab'
 import { FloorTab } from './tabs/FloorTab'
-import { FirstFloorTab } from './tabs/FirstFloorTab'
-import { SecondFloorTab } from './tabs/SecondFloorTab'
 import { OutdoorTab } from './tabs/OutdoorTab'
 import { BasementTab } from './tabs/BasementTab'
 import { RoomsTab } from './tabs/RoomsTab'
@@ -13,6 +11,10 @@ import { WeatherTab } from './tabs/WeatherTab'
 import { ClimateTab } from './tabs/ClimateTab'
 import { MediaTab } from './tabs/MediaTab'
 import { cn } from '../lib/utils'
+
+// three.js is large, so the 3D floors load only when opened
+const FirstFloorTab = lazy(() => import('./tabs/FirstFloorTab'))
+const SecondFloorTab = lazy(() => import('./tabs/SecondFloorTab'))
 
 const RAW_BUILD_TIME = import.meta.env.VITE_BUILD_TIME
 
@@ -60,8 +62,8 @@ export function Dashboard({ onReset }) {
         {activeTab === 'weather'      && <WeatherTab />}
         {activeTab === 'climate'      && <ClimateTab />}
         {activeTab === 'media'        && <MediaTab />}
-        {activeTab === 'first_floor'  && <FirstFloorTab />}
-        {activeTab === 'second_floor' && <SecondFloorTab />}
+        {activeTab === 'first_floor'  && <Suspense fallback={null}><FirstFloorTab /></Suspense>}
+        {activeTab === 'second_floor' && <Suspense fallback={null}><SecondFloorTab /></Suspense>}
         {activeTab === 'outdoor'      && <OutdoorTab />}
         {activeTab === 'basement'     && <BasementTab />}
         {!['home','active','rooms','weather','climate','media','first_floor','second_floor','outdoor','basement'].includes(activeTab) && <FloorTab floorId={activeTab} />}
