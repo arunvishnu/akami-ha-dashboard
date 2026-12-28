@@ -1,0 +1,4 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- HA caches /local/ for 31 days. This page never changes; it requests a fresh index.html each time. -->
+<script>location.replace("./index.html?v=" + Date.now())</script>

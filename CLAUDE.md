@@ -9,7 +9,7 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-Requires a `.env` file (gitignored):
+Requires a `.env` file (gitignored), used for local development only:
 ```
 VITE_HA_URL=https://home.arunvishnu.com
 VITE_HA_TOKEN=your_long_lived_token
@@ -21,10 +21,16 @@ Push to `main` → GitHub Action builds → deploys built files to `deploy` bran
 
 Dashboard is served at `/local/ha-dashboard/index.html` as a sidebar panel in HA.
 
+**Never add `VITE_HA_TOKEN` to the deploy workflow or GitHub secrets.** The repo is public and Vite writes the value into the built JavaScript, which lands on the `deploy` branch. Also don't copy a local build to HA: it contains the token from `.env`.
+
+`update_dashboard.py` downloads the `deploy` branch without logging in, so it only works while the repo is public.
+
+**Caching:** HA serves `/local/` with `max-age` of 31 days, including `index.html`. Point the sidebar panel at `/local/ha-dashboard/loader.html` (`public/loader.html`), which redirects to `index.html?v=<timestamp>` so each load gets the latest build.
+
 ## Architecture
 
 ### HA connection
-`src/context/HAContext.jsx` — single WebSocket connection shared across all components via React context. All components call `useHA()` which reads from this context. Credentials come from `VITE_HA_URL`/`VITE_HA_TOKEN` env vars (baked in at build time) or localStorage fallback.
+`src/context/HAContext.jsx` — single WebSocket connection shared across all components via React context. All components call `useHA()` which reads from this context. Address and token come from `src/config.js`. When served from `/local/`, it connects to the address the page was opened from, so LAN and public addresses both work. In local dev it uses `VITE_HA_URL`/`VITE_HA_TOKEN`, falling back to localStorage.
 
 `src/hooks/useHA.js` — re-exports `useHA` from context. Import from here everywhere.
 
@@ -52,7 +58,7 @@ Single CSS file at `src/styles/index.css`. Dark theme with CSS variables in `:ro
 ## Key decisions
 - One WebSocket per app (HAContext) — avoids multiple connections per card component
 - `layout.js` is the single source of truth for what's shown — no localStorage config for the new tab-based layout
-- Build-time token injection via GitHub secrets — no per-user setup, token is in the JS bundle
+- No token in deployed builds — each browser asks for one on the setup screen and keeps it in localStorage (separately per address)
 - `base: './'` in vite.config.js — required for relative asset paths when served from `/local/`
 - Build output: `www/ha-dashboard/` (matches HA's `/local/` path convention)
 
