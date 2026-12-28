@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
 import { useHA } from '../hooks/useHA'
-import { TabBar } from './TabBar'
+import { Header, Dock } from './Shell'
+import { Pill } from './home/shared'
 import { HomeTab } from './tabs/HomeTab'
 import { ActiveTab } from './tabs/ActiveTab'
 import { FloorTab } from './tabs/FloorTab'
@@ -39,21 +40,17 @@ export function Dashboard({ onReset }) {
 
   return (
     <div className="flex flex-col h-dvh overflow-hidden">
-      <header className="flex items-center justify-between px-4 py-3 border-b border-border shrink-0">
-        <div className="flex items-center gap-2.5">
-          <span className={cn('h-2 w-2 rounded-full shrink-0', statusDotClass)} title={connectionStatus} />
-          <h1 className="text-base font-semibold tracking-tight">Home</h1>
-        </div>
-        <button
-          className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-          onClick={onReset}
-          title="Click to reset credentials"
-        >
-          Built {buildLabel()}
-        </button>
-      </header>
+      <Header tab={activeTab} status={statusDotClass} onNavigate={setActiveTab} onReset={onReset} built={buildLabel()} />
 
-      <TabBar active={activeTab} onChange={setActiveTab} />
+      {['first_floor', 'second_floor'].includes(activeTab) && (
+        <div className="flex justify-center gap-2 pt-3 shrink-0">
+          {['first_floor', 'second_floor'].map((id) => (
+            <Pill key={id} on={activeTab === id} onClick={() => setActiveTab(id)}>
+              {id === 'first_floor' ? '1st Floor' : '2nd Floor'}
+            </Pill>
+          ))}
+        </div>
+      )}
 
       <main className={cn('flex-1 min-h-0', activeTab === 'rooms' ? 'overflow-hidden flex flex-col' : 'overflow-y-auto')}>
         {activeTab === 'home'         && <HomeTab onNavigate={setActiveTab} />}
@@ -68,6 +65,8 @@ export function Dashboard({ onReset }) {
         {activeTab === 'basement'     && <BasementTab />}
         {!['home','active','rooms','weather','climate','media','first_floor','second_floor','outdoor','basement'].includes(activeTab) && <FloorTab floorId={activeTab} />}
       </main>
+
+      <Dock tab={activeTab} onNavigate={setActiveTab} />
     </div>
   )
 }

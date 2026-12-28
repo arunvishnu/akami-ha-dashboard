@@ -42,7 +42,8 @@ Dashboard is served at `/local/ha-dashboard/index.html` as a sidebar panel in HA
 - `HOME_ENTITIES` — entities shown on the Home overview tab
 
 ### Components
-- `TabBar` — floor navigation tabs
+- `Shell` — header (greeting, weather, on-count) and bottom dock navigation
+- `home/` — tiles of the Home grid (featured room, media, activity, climate, all lights)
 - `RoomCard` — compact card showing room status (lights on, temp, occupancy, fan, media)
 - `RoomDetail` — slide-in panel (from right) with full room controls: scenes, lights+brightness, fan, switches, media, sensors
 - `tabs/HomeTab` — weather, climate, occupancy grid, active media, quick controls (All Lights Off, Good Night)
